@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter, Under the Stars</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/letter.css">
+</head>
+<body class="page-fade-target">
+
+<!-- ===================== NIGHT SKY (stars, fireflies, bokeh) ===================== -->
+<div class="nightsky" id="nightsky" aria-hidden="true">
+  <div class="stars" id="starsLayer"></div>
+  <div class="fireflies" id="firefliesLayer"></div>
+  <div class="bokeh" id="bokehLayer"></div>
+</div>
+
+<!-- placeholder music: replace audio/letter_theme.mp3 with your own,
+     royalty-free/licensed track. Never a copyrighted commercial song. -->
+<audio id="letterAudio" src="assets/music/letter_theme.mp3" loop preload="none"></audio>
+<button class="mute-toggle" id="muteToggle" aria-label="Unmute music" aria-pressed="false" hidden>
+  🔈 <span id="muteLabel">unmute</span>
+</button>
+
+<!-- ===================== "TAP TO BEGIN" GATE ===================== -->
+<!-- Browsers block autoplay-with-sound until the person interacts,
+     so this doubles as the movie's opening beat. -->
+<section class="begin-gate" id="beginGate">
+  <div class="begin-inner">
+    <p class="begin-spark">✦</p>
+    <p class="begin-title">A letter is waiting for you</p>
+    <p class="begin-sub">under a quiet, starlit sky.</p>
+    <button class="begin-btn" id="beginBtn">Open it</button>
+  </div>
+</section>
+
+<!-- ===================== MAIN SCENE ===================== -->
+<main class="scene" id="scene" hidden>
+
+  <a href="reaction.html" class="back-link">← back</a>
+
+  <div class="letter-stage">
+
+    <!-- the envelope opens first, then hands off to the letter card -->
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap" id="envelopeFlap"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-seal">❤</div>
+    </div>
+
+    <!-- the letter itself: fountain pen writes the words in -->
+    <div class="letter-card" id="letterCard" hidden>
+      <div class="letter-seal">A ❤ R</div>
+      <div class="letter-scroll">
+        <div class="letter-body" id="letterBody"></div>
+        <div class="pen" id="pen">🖋️</div>
+      </div>
+
+      <!-- actions row: skip the typing animation, or move on once you've read it -->
+      <div class="letter-actions">
+        <button class="skip-btn" id="skipBtn">Skip the wait →</button>
+        <a href="heart.html" class="continue-link" id="continueLink">Continue the story →</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="js/letter.js"></script>
+<script>
+  /* -----------------------------------------------------------------
+     Reveal the "Continue the story" link the moment letter.js finishes
+     writing the letter in (whether typed out naturally or skipped) —
+     letter.js dispatches "letter:complete" for both cases. The 45s
+     timeout below is just a safety net in case that event never fires.
+     ----------------------------------------------------------------- */
+  document.addEventListener('letter:complete', showContinueLink);
+  setTimeout(showContinueLink, 45000); // safety net only, in case the event never fires
+
+  function showContinueLink() {
+    const link = document.getElementById('continueLink');
+    if (link) link.classList.add('is-visible');
+  }
+</script>
+</body>
+</html>

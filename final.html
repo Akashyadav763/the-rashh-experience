@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ending</title>
+
+<!-- Two typefaces, used deliberately: Caveat for the handwritten, emotional voice, Quicksand for the light, playful voice -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/final.css">
+</head>
+<body>
+
+  <!-- Ambient night sky, drawn on canvas, sits behind everything -->
+  <canvas id="sky"></canvas>
+
+  <!-- Soft warm glow that only appears in the final scene -->
+  <div id="dawn-glow" aria-hidden="true"></div>
+
+  <!-- Background music. Swap the src for your own instrumental track. -->
+  <audio id="bgm" loop preload="auto">
+    <source src="assets/music/final.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Opening curtain — also doubles as the tap that's needed to let the music play -->
+  <div id="curtain">
+    <p class="curtain-line">for you</p>
+    <p class="curtain-hint">tap anywhere to begin</p>
+  </div>
+
+  <main id="app">
+
+    <!-- Scene 1: the honest narration -->
+    <section id="scene-narration" class="scene">
+      <div class="narration-box" id="narrationBox" aria-live="polite"></div>
+      <p class="tap-hint" id="narrationHint">tap to continue</p>
+    </section>
+
+    <!-- Scene 2: the funny, personal questions -->
+    <section id="scene-funny" class="scene">
+      <div class="quiz-wrap">
+        <p class="quiz-progress" id="quizProgress"></p>
+        <div class="quiz-box" id="quizBox"></div>
+      </div>
+    </section>
+
+    <!-- Scene 3: the final, quiet reveal -->
+    <section id="scene-final" class="scene">
+      <div class="final-box">
+        <div class="final-check" id="finalCheck" aria-live="polite"></div>
+        <h1 class="final-title" id="finalTitle">Mission Accomplished <span aria-hidden="true">❤️</span></h1>
+        <div class="final-text" id="finalText"></div>
+        <p class="final-signature" id="finalSignature">— Akash</p>
+        <p class="final-punchline" id="finalPunchline"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/final.js"></script>
+</body>
+</html>

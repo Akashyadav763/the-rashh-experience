@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rash Effect — Reaction Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/reaction.css">
+</head>
+<body>
+
+<!-- ambient floating particles + hearts -->
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<!-- quiet link back to the previous page -->
+<a href="memories.html" class="back-link">← back to her little world</a>
+
+<!-- the heartbeat line is the signature motif: a continuous EKG pulse
+     that tracks scroll progress down the right edge of the page -->
+<div class="pulse-rail" aria-hidden="true">
+  <svg class="pulse-line" viewBox="0 0 60 1200" preserveAspectRatio="none">
+    <path id="pulsePath" d="M30,0 L30,1200" />
+  </svg>
+  <div class="pulse-dot" id="pulseDot"></div>
+</div>
+
+<!-- ===================== BOOT / ENTRY SEQUENCE ===================== -->
+<section class="boot" id="boot">
+  <div class="boot-inner">
+    <p class="boot-line" id="bootLine1">❤️ ACCESS GRANTED</p>
+    <p class="boot-line" id="bootLine2">Loading Reaction Database<span class="dots"></span></p>
+    <div class="boot-bar"><div class="boot-fill" id="bootFill"></div></div>
+    <p class="boot-line boot-found" id="bootLine3">Reaction Archive Found.</p>
+  </div>
+</section>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main class="page" id="page" hidden>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero reveal">
+    <p class="hero-eyebrow">case file: 002 · reaction archive</p>
+    <h1 class="hero-title">❤️ Rash Effect</h1>
+    <p class="hero-subtitle">Apparently, this is what happens whenever Rash exists.</p>
+  </header>
+
+  <!-- ================= DIAGNOSTIC STATS CARD ================= -->
+  <section class="stats-section reveal">
+    <div class="glass-card stats-card">
+      <h2 class="card-title">❤️ Side Effects of Knowing Rash</h2>
+
+      <div class="stat-row">
+        <span class="stat-label">Heart Rate</span>
+        <span class="stat-value stat-up">⬆ Increasing</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Normal Behaviour</span>
+        <span class="stat-value stat-missing">❌ Missing</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Concentration</span>
+        <span class="stat-value stat-down">⬇ Decreasing</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Reaction Level</span>
+        <div class="meter-track"><div class="meter-fill" id="reactionMeter"></div></div>
+        <span class="stat-percent">100%</span>
+      </div>
+
+      <div class="diagnosis">
+        <p class="diagnosis-label">Diagnosis</p>
+        <p class="diagnosis-text">"Hopelessly distracted."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REACTION VIDEO REELS ================= -->
+  <section class="reels-section reveal">
+    <p class="section-eyebrow">🎬 exhibit footage</p>
+    <h2 class="section-title">Reaction Archive</h2>
+    <div class="reels-grid" id="reelsGrid">
+      <!-- video cards injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ================= REPORTS: AI ANALYSIS / BUG / 404 ================= -->
+  <section class="reports-section reveal">
+    <div class="glass-card report-card terminal">
+      <p class="report-rule">━━━━━━━━━━━━━━</p>
+      <p class="report-heading">AI Analysis</p>
+      <p class="report-rule">━━━━━━━━━━━━━━</p>
+      <div class="report-row"><span>Reason for smiling</span><span class="ok">✔ Rash</span></div>
+      <div class="report-row"><span>Reason for distraction</span><span class="ok">✔ Rash</span></div>
+      <div class="report-row"><span>Reason for replaying memories</span><span class="ok">✔ Rash</span></div>
+      <div class="report-row"><span>Solution</span><span class="fail">❌ Not Found</span></div>
+    </div>
+
+    <div class="glass-card report-card terminal">
+      <p class="report-heading report-heading-alt">BUG REPORT</p>
+      <div class="report-row"><span>Problem</span><span>Akash tries acting cool.</span></div>
+      <div class="report-row"><span>Reason</span><span>Rash exists.</span></div>
+      <div class="report-row"><span>Status</span><span class="fail">Cannot be fixed.</span></div>
+    </div>
+
+    <div class="glass-card report-card terminal error-card">
+      <p class="error-code">404</p>
+      <p class="report-heading report-heading-alt">ERROR</p>
+      <div class="report-row"><span>Normal Behaviour</span><span class="fail">Not Found.</span></div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTION 1 ================= -->
+  <section class="interact-section reveal">
+    <div class="glass-card interact-card" id="interact1">
+      <p class="bot-emoji">🤖</p>
+      <p class="interact-question">Do you think these reactions are exaggerated?</p>
+      <div class="interact-buttons">
+        <button class="choice-btn" data-choice="yes">YES 😂</button>
+        <button class="choice-btn" data-choice="no">NO ❤️</button>
+      </div>
+      <div class="interact-answer" id="interact1Answer"></div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTION 2 ================= -->
+  <section class="interact-section reveal">
+    <div class="glass-card interact-card" id="interact2">
+      <p class="interact-question">Can Akash survive one whole day without smiling because of Rash?</p>
+      <div class="interact-buttons">
+        <button class="choice-btn" data-choice="yes">YES</button>
+        <button class="choice-btn" data-choice="no">NO</button>
+      </div>
+      <div class="interact-answer" id="interact2Answer"></div>
+    </div>
+  </section>
+
+  <!-- ================= FINALE: WHO IS RESPONSIBLE ================= -->
+  <section class="finale" id="finale">
+    <div class="finale-rule">━━━━━━━━━━━━━━</div>
+    <h2 class="finale-heading">Searching...</h2>
+    <p class="finale-question-static">Who is responsible for these reactions?</p>
+
+    <div class="finale-stage" id="finaleStage">
+      <!-- populated in sequence by script.js:
+           reveal button -> searching -> camera -> result -> continue -->
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= VIDEO PLAYER MODAL (cinematic popup) ================= -->
+<div class="modal" id="videoModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-frame">
+    <button class="modal-close" id="modalClose" aria-label="Close video">✕</button>
+    <video id="modalVideo" controls playsinline></video>
+    <p class="modal-caption" id="modalCaption"></p>
+  </div>
+</div>
+
+<!-- ================= TOAST / RANDOM POPUP LAYER ================= -->
+<div class="toast-layer" id="toastLayer" aria-live="polite"></div>
+
+<script src="js/reaction.js"></script>
+</body>
+</html>

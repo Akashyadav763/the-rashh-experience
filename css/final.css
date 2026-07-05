@@ -1,0 +1,380 @@
+/* ============================================================
+   TOKENS
+   Palette: deep night navy, warm starlight gold, soft rose,
+   and a warm dawn glow reserved only for the final scene.
+   ============================================================ */
+:root {
+  --night-deep:   #0a0e27;
+  --night-mid:    #131a3d;
+  --night-high:   #1d2555;
+  --cream:        #f5efe0;
+  --cream-dim:    #cfc9ba;
+  --gold:         #f0c987;
+  --gold-soft:    #d9b877;
+  --rose:         #e8a6a6;
+  --rose-deep:    #cf7d7d;
+  --dawn:         #ffb583;
+
+  --font-hand:  'Caveat', cursive;
+  --font-body:  'Quicksand', sans-serif;
+
+  --ease-slow: cubic-bezier(.22,.61,.36,1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+}
+
+/* ============================================================
+   SKY
+   ============================================================ */
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 20%, var(--night-high) 0%, var(--night-mid) 45%, var(--night-deep) 100%);
+  transition: filter 3s var(--ease-slow);
+}
+
+/* Warm dawn wash, hidden until the final scene calls it in */
+#dawn-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 65%, rgba(255,181,131,0.35) 0%, rgba(255,181,131,0.08) 40%, rgba(255,181,131,0) 70%);
+  opacity: 0;
+  transition: opacity 4s var(--ease-slow);
+}
+#dawn-glow.on { opacity: 1; }
+
+/* ============================================================
+   CURTAIN
+   ============================================================ */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--night-deep);
+  cursor: pointer;
+  transition: opacity 1.6s var(--ease-slow), visibility 1.6s;
+}
+#curtain.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+.curtain-line {
+  font-family: var(--font-hand);
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  color: var(--cream);
+  margin: 0;
+  letter-spacing: 1px;
+  opacity: 0.92;
+}
+.curtain-hint {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+/* ============================================================
+   APP / SCENES
+   ============================================================ */
+#app {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8vh 6vw;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.4s var(--ease-slow), visibility 1.4s;
+}
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ---------- Scene 1: Narration ---------- */
+.narration-box {
+  max-width: 780px;
+  min-height: 30vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.narration-line {
+  font-family: var(--font-hand);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.5;
+  color: var(--cream);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.4s var(--ease-slow), transform 1.4s var(--ease-slow);
+}
+.narration-line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 6vh;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  opacity: 0;
+  transition: opacity 1s ease;
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.tap-hint.show { opacity: 0.6; }
+
+/* ---------- Scene 2: Funny quiz ---------- */
+.quiz-wrap {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.quiz-progress {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin: 0;
+}
+.quiz-box {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
+  padding-top: 10px;
+}
+
+.quiz-question {
+  font-family: var(--font-hand);
+  font-size: clamp(1.6rem, 4.6vw, 2.4rem);
+  color: var(--gold);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s var(--ease-slow), transform 1s var(--ease-slow);
+}
+.quiz-question.show { opacity: 1; transform: translateY(0); }
+
+/* The relatively-positioned stage the escaping button roams inside */
+.quiz-stage {
+  position: relative;
+  width: 100%;
+  height: 160px;
+}
+
+.quiz-options {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.quiz-options.show { opacity: 1; }
+
+.quiz-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--night-deep);
+  background: var(--cream);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  transition: transform 0.35s var(--ease-slow), box-shadow 0.35s var(--ease-slow), background 0.35s ease, left 0.5s var(--ease-slow), top 0.5s var(--ease-slow);
+}
+.quiz-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.35);
+  background: var(--gold);
+}
+.quiz-btn.secondary {
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px solid var(--rose);
+}
+.quiz-btn.secondary:hover {
+  background: var(--rose);
+  color: var(--night-deep);
+}
+.quiz-btn.escaping {
+  position: absolute;
+}
+
+.quiz-answer {
+  font-family: var(--font-hand);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--rose);
+  min-height: 1.6em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.9s var(--ease-slow), transform 0.9s var(--ease-slow);
+}
+.quiz-answer.show { opacity: 1; transform: translateY(0); }
+
+.quiz-continue {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--night-deep);
+  background: var(--gold);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.quiz-continue.show { opacity: 1; transform: translateY(0); }
+.quiz-continue:hover { box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+
+/* ---------- Scene 3: Final ---------- */
+.final-box {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.final-check {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.final-check p {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.9s var(--ease-slow), transform 0.9s var(--ease-slow);
+}
+.final-check p.show { opacity: 1; transform: translateY(0); }
+
+.final-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  color: var(--gold);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.6s var(--ease-slow), transform 1.6s var(--ease-slow);
+}
+.final-title.show { opacity: 1; transform: translateY(0); }
+
+.final-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.final-text p {
+  font-family: var(--font-hand);
+  font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+  color: var(--cream);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.2s var(--ease-slow), transform 1.2s var(--ease-slow);
+}
+.final-text p.show { opacity: 1; transform: translateY(0); }
+
+.final-signature {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--gold-soft);
+  margin: 6px 0 0 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.final-signature.show { opacity: 1; }
+
+.final-punchline {
+  font-family: var(--font-hand);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  color: var(--rose);
+  margin-top: 18px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1.6s var(--ease-slow), transform 1.6s var(--ease-slow);
+}
+.final-punchline.show { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 520px) {
+  .scene { padding: 6vh 6vw; }
+  .quiz-stage { height: 190px; }
+  .quiz-btn { padding: 12px 22px; font-size: 0.92rem; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

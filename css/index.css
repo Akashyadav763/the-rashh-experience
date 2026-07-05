@@ -1,0 +1,335 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#040816;
+
+    overflow:hidden;
+
+    color:white;
+
+    width:100%;
+
+    height:100vh;
+
+}
+
+
+/* ==========================================
+   LOADING SCREEN
+========================================== */
+
+#loadingScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:black;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+#loadingText{
+
+    color:white;
+
+    font-size:34px;
+
+    font-family:'Cinzel',serif;
+
+    letter-spacing:3px;
+
+    text-shadow:
+    0 0 20px #ff4d8d;
+
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+    opacity:0;
+
+}
+
+
+/* ==========================================
+   GLASS CARD
+========================================== */
+
+.glass{
+
+    width:900px;
+
+    max-width:90%;
+
+    padding:70px;
+
+    text-align:center;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 0 50px rgba(255,77,141,.2);
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+
+/* ==========================================
+   TEXT
+========================================== */
+
+#madeFor{
+
+    font-size:22px;
+
+    letter-spacing:6px;
+
+    color:#ffd7e6;
+
+    text-transform:uppercase;
+
+    opacity:0;
+
+}
+
+#name{
+
+    margin-top:25px;
+
+    font-family:'Cinzel',serif;
+
+    font-size:75px;
+
+    color:white;
+
+    text-shadow:
+
+    0 0 10px #ff4d8d,
+
+    0 0 25px #ff4d8d,
+
+    0 0 60px #ff4d8d;
+
+    opacity:0;
+
+}
+
+#subtitle{
+
+    margin-top:25px;
+
+    font-size:24px;
+
+    color:#f5dcff;
+
+    opacity:0;
+
+}
+
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+#startBtn{
+
+    margin-top:55px;
+
+    padding:18px 50px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    color:white;
+
+    background:linear-gradient(45deg,#ff4d8d,#9d4edd);
+
+    transition:.35s;
+
+    opacity:0;
+
+}
+
+#startBtn:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 0 25px #ff4d8d,
+    0 0 60px #ff4d8d;
+
+}
+
+
+/* ==========================================
+   STARS
+========================================== */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-2;
+
+}
+
+
+/* ==========================================
+   MOON
+========================================== */
+
+.moon{
+
+    position:fixed;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:#fff8d6;
+
+    right:80px;
+
+    top:-250px;
+
+    box-shadow:
+
+    0 0 40px #fff8d6,
+
+    0 0 100px #fff8d6;
+
+    z-index:-1;
+
+}
+
+
+/* ==========================================
+   HEARTS
+========================================== */
+
+#hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+#name{
+
+font-size:48px;
+
+}
+
+#subtitle{
+
+font-size:18px;
+
+}
+
+.glass{
+
+padding:35px;
+
+}
+
+}
+@keyframes twinkle{
+
+0%{
+
+opacity:.2;
+
+transform:scale(1);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.6);
+
+}
+
+100%{
+
+opacity:.2;
+
+transform:scale(1);
+
+}
+
+}

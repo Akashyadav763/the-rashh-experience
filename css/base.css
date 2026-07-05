@@ -1,0 +1,28 @@
+/* ==========================================
+   BASE RESET — shared by every page
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+@keyframes twinkle{
+    0%{
+        opacity:.2;
+        transform:scale(1);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.6);
+    }
+    100%{
+        opacity:.2;
+        transform:scale(1);
+    }
+}

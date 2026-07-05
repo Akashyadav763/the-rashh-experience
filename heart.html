@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heart.exe</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/heart.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================================= -->
+    <!-- PRELOADER -->
+    <!-- ========================================================= -->
+
+    <div id="preloader">
+
+        <div class="loader">
+
+            <div class="loader-ring"></div>
+
+            <h2>Preparing Something Beautiful...</h2>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BLACK FADE -->
+    <!-- ========================================================= -->
+
+    <div id="blackFade"></div>
+
+    <!-- ========================================================= -->
+    <!-- FLASH -->
+    <!-- ========================================================= -->
+
+    <div id="screenFlash"></div>
+
+    <!-- ========================================================= -->
+    <!-- BACKGROUND -->
+    <!-- ========================================================= -->
+
+    <div id="background">
+
+        <canvas id="starsCanvas"></canvas>
+
+        <canvas id="particleCanvas"></canvas>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TERMINAL -->
+    <!-- ========================================================= -->
+
+    <section id="terminalSection">
+
+        <div id="terminalWindow">
+
+            <div class="terminalHeader">
+
+                <div class="terminalButtons">
+
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+
+                </div>
+
+                <span class="terminalTitle">
+                    LOVE ENGINE v3.0
+                </span>
+
+            </div>
+
+            <div id="terminalContent"></div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HEART MESSAGE -->
+    <!-- ========================================================= -->
+
+    <section id="messageSection">
+
+        <div id="heartTextContainer">
+
+            <h1 id="heartName"></h1>
+
+            <p id="heartSubtext"></p>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- POEM -->
+    <!-- ========================================================= -->
+
+    <section id="poemSection">
+
+        <div id="poem">
+
+            <p class="line">
+                Some people become memories.
+            </p>
+
+            <p class="line">
+                Some become poems.
+            </p>
+
+            <p class="line highlight">
+                But youu RASHHH...
+            </p>
+
+            <p class="line highlight">
+                became home.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONTINUE -->
+    <!-- ========================================================= -->
+
+    <section id="continueContainer">
+
+        <button id="continueBtn">
+
+            Continue
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- AUDIO -->
+    <!-- ========================================================= -->
+
+    <audio id="bootSound" preload="auto">
+        <source src="assets/music/boot.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="typingSound" preload="auto">
+        <source src="assets/music/type.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="particleRise"     autoplay
+    loop
+    preload="auto">
+    <source src="assets/music/Heart_theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="heartbeat" preload="auto" loop>
+        <source src="assets/music/heartbeat.mp3" type="audio/mpeg">
+    </audio>
+
+   <audio
+    id="bgMusic"
+    autoplay
+    loop
+    preload="auto">
+    <source src="assets/music/Heart_theme.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================================= -->
+
+    <script src="js/heartGenerator.js"></script>
+
+    <script src="js/textGenerator.js"></script>
+
+    <script src="js/particleEngine.js"></script>
+
+    <script src="js/terminal.js"></script>
+
+    <script src="js/heart.js"></script>
+
+</body>
+
+</html>

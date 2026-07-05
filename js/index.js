@@ -55,9 +55,43 @@ const messages = [
    PAGE START
 ========================================== */
 
-window.onload = async function(){
+/* ==========================================
+   PAGE START
+========================================== */
 
-    music.play().catch(()=>{});
+window.onload = function(){
+
+    loadingText.innerHTML = `
+        <div style="font-size:22px;margin-bottom:20px;">
+            🎧 Put on your earphones
+        </div>
+
+        <div style="font-size:18px;opacity:.8;">
+            Tap anywhere to begin ❤️
+        </div>
+    `;
+
+    document.body.addEventListener("click", startExperience, { once:true });
+
+}
+
+/* ==========================================
+   START EXPERIENCE
+========================================== */
+
+async function startExperience(){
+
+    try{
+
+        await music.play();
+
+    }catch(e){
+
+        console.log("Music blocked:",e);
+
+    }
+
+    loadingText.innerHTML="";
 
     await loadingAnimation();
 
